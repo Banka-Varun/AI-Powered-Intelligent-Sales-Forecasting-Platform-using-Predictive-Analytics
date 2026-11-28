@@ -1,0 +1,8 @@
+Lead 2: concurrent edits; resolve manually
+PASS baseline excludes historical records
+PASS new local lead queued once; simulated confirmation
+PASS inbound update preserves local fields and does not echo
+PASS new inbound imported once without echo
+PASS linked local edit queued once
+PASS invalid email not queued
+PASS simultaneous edit conflict blocks outbound and inbound
