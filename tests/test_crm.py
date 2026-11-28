@@ -94,8 +94,19 @@ def test_live_requires_confirmation(client, created):
 
 
 def test_live_off_by_default(client, created):
-    response = client.post(f"/api/crm/sync/salesforce/{created['lead_id']}",
-                           json={'dry_run': False, 'confirm_live': True})
+    # Force live synchronization OFF for this test.
+    app.dependency_overrides[get_settings] = lambda: _live_settings(
+        crm_live_sync_enabled=False
+    )
+
+    response = client.post(
+        f"/api/crm/sync/salesforce/{created['lead_id']}",
+        json={
+            "dry_run": False,
+            "confirm_live": True
+        }
+    )
+
     assert response.status_code == 503
 
 

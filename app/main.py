@@ -5,10 +5,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
-
+from app.api.hubspot_routes import router as hubspot_router
 from app.config import get_settings
-from app.routers import leads, intelligence, outreach, scoring, crm
-
+from app.routers import leads, intelligence, outreach, scoring, crm, module5
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -45,6 +44,8 @@ def create_app():
     app.include_router(outreach.router)
     app.include_router(scoring.router)
     app.include_router(crm.router)
+    app.include_router(module5.router)
+    app.include_router(hubspot_router)
 
     # Health endpoint
     @app.get("/health", tags=["System"])
