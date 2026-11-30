@@ -12,12 +12,8 @@ log=logging.getLogger('hubspot.worker')
 ACTIONS={'pull':pull,'push':push,'scan':scan}
 
 def periodic():
-    with Session.begin() as db:
-        conn=db.get(Connection,settings.allowed_portal)
-        if conn and time.time()-conn.last_poll>=settings.poll_seconds:
-            active=db.scalar(select(func.count()).select_from(Job).where(Job.portal_id==conn.portal_id,Job.action=='scan',Job.status=='pending'))
-            if not active: schedule_scan(db,conn.portal_id)
-            conn.last_poll=time.time()
+    pass
+   # Automatic polling disabled; webhook jobs and manual reconciliation remain enabled.
 
 def process_one(client_factory=HubSpotClient, preflight=True):
     # One worker per SQLite DB. PostgreSQL advisory lock held for worker lifetime.
